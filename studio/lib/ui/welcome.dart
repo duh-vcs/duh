@@ -202,7 +202,7 @@ class _RecentRow extends StatelessWidget {
   }
 }
 
-/// DUH's mark: a violet tile with an M-ish stroke.
+/// DUH's mark: the logo, a star system in a glass globe inside a D.
 class _Mark extends StatelessWidget {
   const _Mark({this.size = 28});
   final double size;
@@ -210,43 +210,19 @@ class _Mark extends StatelessWidget {
   Widget build(BuildContext context) => StudioMark(size: size);
 }
 
+/// The app's icon, drawn from `assets/duh-studio.png`: a raster of
+/// `assets/duh-studio.svg`, which Flutter can't draw itself (it has blurs
+/// and masks).
 class StudioMark extends StatelessWidget {
   const StudioMark({super.key, this.size = 28});
   final double size;
 
   @override
-  Widget build(BuildContext context) {
-    final p = Palette.of(context);
-    return Container(
-      width: size,
-      height: size,
-      decoration: BoxDecoration(color: p.accent, borderRadius: BorderRadius.circular(size * 0.28)),
-      child: CustomPaint(painter: _MarkPainter(p.onAccent)),
-    );
-  }
-}
-
-class _MarkPainter extends CustomPainter {
-  _MarkPainter(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size s) {
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s.width * 0.11
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    final path = Path()
-      ..moveTo(s.width * 0.22, s.height * 0.72)
-      ..lineTo(s.width * 0.22, s.height * 0.28)
-      ..lineTo(s.width * 0.5, s.height * 0.52)
-      ..lineTo(s.width * 0.78, s.height * 0.28)
-      ..lineTo(s.width * 0.78, s.height * 0.72);
-    canvas.drawPath(path, paint);
-  }
-
-  @override
-  bool shouldRepaint(_MarkPainter old) => old.color != color;
+  Widget build(BuildContext context) => Image.asset(
+        'assets/duh-studio.png',
+        width: size,
+        height: size,
+        filterQuality: FilterQuality.medium,
+        semanticLabel: 'DUH',
+      );
 }

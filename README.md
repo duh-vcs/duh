@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="studio/assets/duh-studio.svg" width="180" alt="DUH's logo: a star system in a glass globe, ringed by a D">
+</p>
+
 # DUH
 
 **Version control for files that aren't text.** DUH keeps every version of
@@ -103,6 +107,8 @@ home.packages = [
 ```
 
 ## Documentation
+
+All of it is also a website: **[duh-vcs.github.io](https://duh-vcs.github.io/)**.
 
 - **New to version control?** [How DUH works](docs/concepts.md), then
   [Getting started](docs/getting-started.md), which walks one project from

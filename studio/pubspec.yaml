@@ -17,6 +17,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/duh-studio.png
   fonts:
     - family: Inter
       fonts:

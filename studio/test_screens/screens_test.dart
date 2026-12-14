@@ -9,6 +9,7 @@ import 'package:duh_studio/main.dart';
 import 'package:duh_studio/state.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../test/fake_engine.dart';
@@ -173,6 +174,10 @@ Future<AppState> show(WidgetTester tester, FakeEngine engine, Brightness b, {boo
     await tester.pumpAndSettle();
     await tester.pumpAndSettle();
   }
+  // DUH's mark is a picture, and pictures load for real, outside the test's
+  // fake clock: wait for it, or the first screens are drawn without it.
+  await tester.runAsync(() => precacheImage(const AssetImage('assets/duh-studio.png'), tester.element(find.byType(StudioApp))));
+  await tester.pumpAndSettle();
   return app;
 }
 

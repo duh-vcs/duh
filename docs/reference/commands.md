@@ -34,7 +34,7 @@ Start a space in the current folder.
 |---|---|
 | `--bare` | history only, no working files: for a place to share through |
 
-### duh get <url> [folder]  [clone]
+### duh get \<url\> [folder]  [clone]
 
 Copy a space into a new folder. The new space has the source added as the
 place `origin`.
@@ -93,7 +93,7 @@ now; edit it again and `look` shows it as both picked and changed.
 Naming a missing tracked file picks its deletion. Naming a hidden or
 ignored file picks it anyway.
 
-### duh unpick <paths…>  [unstage, restore --staged]
+### duh unpick \<paths…\>  [unstage, restore --staged]
 
 Take files out of the next save. Your edits stay.
 
@@ -120,7 +120,7 @@ $ duh save notes.txt -m "Notes from the client call"
 
 ## Files
 
-### duh bring-back <paths…>  [restore, checkout]
+### duh bring-back \<paths…\>  [restore, checkout]
 
 Bring back files as they were. With no `--from`: the picked version if
 the file is picked, otherwise the last save.
@@ -135,12 +135,12 @@ $ duh bring-back body.FCStd                    # undo unsaved edits
 $ duh bring-back body.FCStd --from final-v1 --as body-final-v1.FCStd
 ```
 
-### duh rename <from> <to>  [mv, move]
+### duh rename \<from\> \<to\>  [mv, move]
 
 Rename or move a tracked file, on disk and in the next save. Costs almost
 nothing in storage. `<to>` can be an existing folder.
 
-### duh delete <paths…>  [rm]
+### duh delete \<paths…\>  [rm]
 
 Delete files from the folder and stop tracking them. Earlier versions
 stay in history.
@@ -150,7 +150,7 @@ stay in history.
 | `-f, --force` | delete even if the files have unsaved changes |
 | `--cached`, `--keep` | keep the files on disk (same as `forget`) |
 
-### duh forget <paths…>  [rm --cached]
+### duh forget \<paths…\>  [rm --cached]
 
 Stop tracking files, but leave them on disk. Add them to `.duhignore` to
 keep them out of `look`.
@@ -220,7 +220,7 @@ start a draft there without opening it.
 | `-d, --delete <name>` | delete a draft (not the open one); its journal stays |
 | `-s, --set <version>` | point the open draft at another version without touching your files |
 
-### duh open <draft>  [switch]
+### duh open \<draft\>  [switch]
 
 Open a draft, changing your files to match it. Refuses if you have
 unsaved changes.
