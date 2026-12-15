@@ -1,0 +1,36 @@
+# When the docs change on main, the website (duh-vcs/duh-vcs.github.io)
+# builds and publishes them straight away, rather than at its daily
+# rebuild. It starts the site's own workflow; the site does the rest.
+#
+# Needs the secret SITE_TOKEN: a fine-grained token for the duh-vcs
+# organisation, with access to duh-vcs.github.io alone and one permission,
+# Actions: read and write. Without it, this says so and does nothing.
+
+name: site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - README.md
+      - CONTRIBUTING.md
+      - docs/**
+      - studio/assets/duh-studio.svg
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the website to publish the docs
+        env:
+          GH_TOKEN: ${{ secrets.SITE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::No SITE_TOKEN secret: the website picks this up at its daily rebuild."
+            exit 0
+          fi
+          gh workflow run pages.yml --repo duh-vcs/duh-vcs.github.io --ref main
+          echo "Publishing: https://github.com/duh-vcs/duh-vcs.github.io/actions/workflows/pages.yml"
